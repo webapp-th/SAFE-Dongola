@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SAFE Program — AV Fistula Campaign | Northern State | SCSD</title>
+<style>
+/* ============================================================
+   SCSD THEME — White + Light Blue
+   ============================================================ */
+:root{
+  --blue-900:#0d3b4f;
+  --blue-800:#14536d;
+  --blue-700:#1f6f8b;
+  --blue-600:#2e8fae;
+  --blue-500:#4aa8c8;
+  --blue-400:#7cc4dd;
+  --blue-300:#a8d8e8;
+  --blue-200:#cfe9f3;
+  --blue-100:#e8f4fa;
+  --blue-050:#f4fafd;
+  --mint-500:#3fb99a;
+  --mint-400:#7fd8c0;
+  --mint-200:#d7f2ea;
+
+  --ink:#12303d;
+  --ink-soft:#4a6472;
+  --ink-faint:#7b93a0;
+  --line:#dcecf4;
+
+  --ok:#2e9e7a;
+  --warn:#d99a1f;
+  --bad:#c85a5a;
+
+  --radius:18px;
+  --radius-sm:10px;
+  --shadow:0 4px 18px rgba(31,111,139,.08);
+  --shadow-lg:0 16px 48px rgba(31,111,139,.14);
+  --maxw:1140px;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:96px;}
+body{
+  margin:0;
+  font-family:"Inter","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:#fff;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block;}
+a{color:var(--blue-700);}
+
+/* ---------- Scroll progress ---------- */
+#scroll-progress{
+  position:fixed;top:0;left:0;height:3px;width:0;z-index:999;
+  background:linear-gradient(90deg,var(--blue-500),var(--mint-400));
+  box-shadow:0 0 12px rgba(74,168,200,.6);
+  transition:width .08s linear;
+}
+
+/* ---------- Layout ---------- */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+section{padding:80px 0;position:relative;}
+section:nth-of-type(even){background:var(--blue-050);}
+.section-head{margin-bottom:44px;max-width:760px;}
+.eyebrow{
+  display:inline-block;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;
+  font-weight:800;color:var(--blue-600);background:var(--blue-100);
+  border-radius:999px;padding:6px 16px;margin-bottom:16px;
+}
+h1,h2,h3,h4{line-height:1.22;margin:0 0 12px;color:var(--blue-900);}
+h2{font-size:clamp(1.6rem,3.2vw,2.15rem);letter-spacing:-.02em;}
+h3{font-size:1.12rem;}
+p{margin:0 0 14px;color:var(--ink-soft);}
+.lead{font-size:1.06rem;color:var(--ink-soft);max-width:72ch;}
+
+/* ---------- Top bar ---------- */
+header.topbar{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.86);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:var(--maxw);margin:0 auto;padding:10px 24px;
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;}
+.brand-text{font-weight:800;color:var(--blue-900);font-size:.86rem;line-height:1.15;}
+.brand-text small{display:block;font-weight:700;color:var(--blue-600);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;}
+nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap;}
+nav a{
+  text-decoration:none;color:var(--ink-soft);font-size:.78rem;font-weight:700;
+  padding:7px 11px;border-radius:999px;transition:.2s;position:relative;
+}
+nav a:hover{background:var(--blue-100);color:var(--blue-800);}
+nav a.active{background:var(--blue-600);color:#fff;}
+
+/* ---------- Logo slots ---------- */
+.logo-slot{
+  display:flex;align-items:center;justify-content:center;
+  min-height:64px;min-width:150px;padding:8px 16px;
+  border:1.5px dashed var(--blue-300);
+  border-radius:var(--radius-sm);
+  background:#fff;
+  color:var(--ink-faint);font-size:.72rem;font-weight:800;text-align:center;
+  letter-spacing:.06em;
+  transition:.25s;
+  overflow:hidden;
+}
+.logo-slot:hover{border-color:var(--blue-500);box-shadow:0 0 0 4px var(--blue-100);}
+.logo-slot img{max-height:56px;width:auto;object-fit:contain;}
+
+/* ---------- Cover ---------- */
+.cover{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 8% -10%, var(--blue-100), transparent 70%),
+    radial-gradient(760px 380px at 98% 4%, var(--mint-200), transparent 66%),
+    #fff;
+  padding:64px 0 72px;
+  border-bottom:1px solid var(--line);
+}
+.orb{
+  position:absolute;border-radius:50%;filter:blur(46px);opacity:.55;
+  pointer-events:none;animation:float 12s ease-in-out infinite;
+}
+.orb.o1{width:300px;height:300px;background:var(--blue-200);top:-80px;left:-60px;}
+.orb.o2{width:240px;height:240px;background:var(--mint-200);top:40px;right:-40px;animation-delay:-4s;}
+.orb.o3{width:200px;height:200px;background:var(--blue-100);bottom:-80px;left:40%;animation-delay:-8s;}
+@keyframes float{
+  0%,100%{transform:translate(0,0) scale(1);}
+  50%{transform:translate(18px,-22px) scale(1.08);}
+}
+
+.logo-row{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:24px;flex-wrap:wrap;margin-bottom:44px;position:relative;z-index:2;
+}
+.logo-pair{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.logo-divider{width:1px;height:46px;background:var(--line);}
+
+.cover h1{
+  font-size:clamp(2.1rem,5.4vw,3.4rem);
+  letter-spacing:-.035em;margin-bottom:18px;position:relative;z-index:2;
+}
+.cover h1 .grad{
+  background:linear-gradient(90deg,var(--blue-600),var(--mint-500));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.cover .subtitle{
+  font-size:1.1rem;max-width:64ch;color:var(--ink-soft);margin-bottom:26px;
+  position:relative;z-index:2;
+}
+.meta-chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:38px;position:relative;z-index:2;}
+.chip{
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:8px 16px;font-size:.78rem;font-weight:700;color:var(--blue-800);
+  box-shadow:var(--shadow);transition:.25s;
+}
+.chip:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);}
+
+/* Pulse waveform */
+.pulse-wrap{position:relative;z-index:2;margin:10px 0 30px;height:56px;}
+.pulse-wave{width:100%;height:56px;overflow:visible;}
+.pulse-wave path{
+  fill:none;stroke:var(--blue-400);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1200;stroke-dashoffset:1200;
+  animation:drawWave 3.4s ease-in-out infinite;
+  filter:drop-shadow(0 0 8px rgba(124,196,221,.7));
+}
+@keyframes drawWave{
+  0%{stroke-dashoffset:1200;opacity:.4;}
+  45%{stroke-dashoffset:0;opacity:1;}
+  75%{stroke-dashoffset:0;opacity:1;}
+  100%{stroke-dashoffset:-1200;opacity:.4;}
+}
+
+/* ---------- Stat cards ---------- */
+.stat-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));position:relative;z-index:2;}
+.stat{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+  transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s;
+}
+.stat:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);}
+.stat::after{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:linear-gradient(180deg,var(--blue-400),var(--mint-400));
+}
+.stat .num{
+  font-size:clamp(1.7rem,3.4vw,2.35rem);font-weight:800;color:var(--blue-700);
+  letter-spacing:-.02em;line-height:1.05;font-variant-numeric:tabular-nums;
+}
+.stat .num small{font-size:.52em;font-weight:800;color:var(--blue-500);}
+.stat .label{font-size:.82rem;color:var(--ink-soft);font-weight:700;margin-top:8px;}
+.stat .note{font-size:.72rem;color:var(--ink-faint);margin-top:4px;}
+
+/* ---------- Cards ---------- */
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px;box-shadow:var(--shadow);transition:transform .3s,box-shadow .3s;
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);}
+.card h3{margin-bottom:10px;}
+.grid-2{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
+.grid-3{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));}
+.grid-4{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));}
+
+/* Pillars */
+.pillar{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px 24px;box-shadow:var(--shadow);border-top:4px solid var(--blue-400);
+  transition:transform .3s,box-shadow .3s,border-color .3s;
+}
+.pillar:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-top-color:var(--mint-400);}
+.pillar .icon{
+  width:48px;height:48px;border-radius:13px;display:grid;place-items:center;
+  background:var(--blue-100);margin-bottom:16px;
+}
+.pillar .icon svg{width:24px;height:24px;stroke:var(--blue-600);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+
+/* ---------- Charts: bars ---------- */
+.chart-block{margin-bottom:26px;}
+.chart-title{font-size:.92rem;font-weight:800;color:var(--blue-900);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.chart-title::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--blue-500);}
+.bar-row{
+  display:grid;grid-template-columns:minmax(110px,170px) 1fr auto;
+  gap:12px;align-items:center;margin-bottom:10px;
+}
+.bar-label{font-size:.78rem;color:var(--ink-soft);font-weight:700;}
+.bar-track{height:16px;background:var(--blue-100);border-radius:999px;overflow:hidden;position:relative;}
+.bar-fill{
+  height:100%;border-radius:999px;
+  width:var(--w,0%);
+  background:linear-gradient(90deg,var(--blue-500),var(--blue-300));
+  transition:width 1.1s cubic-bezier(.2,.8,.2,1);
+  transition-delay:var(--d,0s);
+  position:relative;
+}
+.bar-fill::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);
+  transform:translateX(-100%);
+  animation:shimmer 2.6s ease-in-out infinite;
+}
+@keyframes shimmer{0%{transform:translateX(-100%);}60%,100%{transform:translateX(100%);}}
+.bar-fill.mint{background:linear-gradient(90deg,var(--mint-500),var(--mint-400));}
+.bar-fill.warn{background:linear-gradient(90deg,#e8b64a,#f2d79a);}
+.bar-fill.bad{background:linear-gradient(90deg,#d97b7b,#eebcbc);}
+.bar-val{font-size:.78rem;font-weight:800;color:var(--blue-800);min-width:52px;text-align:right;font-variant-numeric:tabular-nums;}
+
+.chart-card.pre .bar-fill{width:0;transition:none;}
+
+/* ---------- Charts: rings ---------- */
+.ring{
+  position:relative;width:150px;height:150px;margin:0 auto 14px;
+}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg);}
+.ring-bg{fill:none;stroke:var(--blue-100);stroke-width:11;}
+.ring-progress{
+  fill:none;stroke-width:11;stroke-linecap:round;
+  stroke-dashoffset:var(--off,0);
+  transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1);
+}
+.ring.pre .ring-progress{stroke-dashoffset:326.7;transition:none;}
+.ring-center{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+}
+.ring-center strong{font-size:1.5rem;font-weight:800;color:var(--blue-700);line-height:1;font-variant-numeric:tabular-nums;}
+.ring-center span{font-size:.68rem;color:var(--ink-faint);font-weight:700;margin-top:5px;max-width:90px;line-height:1.25;}
+
+.ring-grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));}
+.ring-item{text-align:center;}
+
+/* ---------- Charts: columns ---------- */
+.col-chart{
+  display:flex;align-items:flex-end;gap:34px;justify-content:center;
+  padding:10px 10px 0;
+}
+.col{display:flex;flex-direction:column;align-items:center;flex:1;max-width:150px;}
+.col-val{font-size:1rem;font-weight:800;color:var(--blue-700);margin-bottom:8px;font-variant-numeric:tabular-nums;}
+.col-track{width:100%;height:160px;display:flex;align-items:flex-end;justify-content:center;}
+.col-fill{
+  width:64%;height:var(--h,0%);min-height:4px;
+  border-radius:10px 10px 0 0;
+  background:linear-gradient(180deg,var(--blue-400),var(--blue-600));
+  transition:height 1.3s cubic-bezier(.2,.8,.2,1);
+  transition-delay:var(--d,0s);
+  position:relative;
+}
+.col-fill.mint{background:linear-gradient(180deg,var(--mint-400),var(--mint-500));}
+.col-fill.warn{background:linear-gradient(180deg,#f2d79a,#d99a1f);}
+.col-label{font-size:.74rem;font-weight:700;color:var(--ink-soft);margin-top:10px;text-align:center;}
+.chart-card.pre .col-fill{height:0;transition:none;}
+
+/* ---------- Tables ---------- */
+.table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);}
+table{width:100%;border-collapse:collapse;font-size:.84rem;min-width:520px;}
+thead th{
+  background:var(--blue-100);color:var(--blue-900);text-align:left;
+  padding:14px 16px;font-weight:800;font-size:.72rem;letter-spacing:.06em;
+  text-transform:uppercase;white-space:nowrap;
+}
+tbody td{padding:13px 16px;border-top:1px solid var(--line);color:var(--ink-soft);vertical-align:top;}
+tbody tr{transition:background .2s;}
+tbody tr:hover{background:var(--blue-050);}
+td strong{color:var(--blue-800);}
+
+/* ---------- Media placeholders ---------- */
+.media-slot{
+  border:1.5px dashed var(--blue-300);
+  background:linear-gradient(180deg,#fff,var(--blue-050));
+  border-radius:var(--radius);
+  display:grid;place-items:center;text-align:center;
+  padding:34px 20px;color:var(--ink-faint);font-size:.82rem;font-weight:700;
+  min-height:220px;position:relative;overflow:hidden;transition:.35s;
+}
+.media-slot:hover{
+  border-color:var(--blue-500);
+  box-shadow:0 0 0 6px var(--blue-100),var(--shadow-lg);
+  transform:translateY(-4px);
+}
+.media-slot.video{min-height:270px;}
+.media-slot .slot-icon{
+  width:54px;height:54px;border-radius:50%;display:grid;place-items:center;
+  margin-bottom:12px;background:var(--blue-100);
+  animation:pulseRing 2.4s ease-in-out infinite;
+}
+@keyframes pulseRing{
+  0%,100%{box-shadow:0 0 0 0 rgba(74,168,200,.35);}
+  50%{box-shadow:0 0 0 12px rgba(74,168,200,0);}
+}
+.media-slot .slot-icon svg{width:24px;height:24px;stroke:var(--blue-600);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.media-slot .slot-tag{
+  position:absolute;top:12px;left:12px;background:var(--blue-600);color:#fff;
+  font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  padding:4px 10px;border-radius:999px;
+}
+.media-slot small{display:block;margin-top:6px;font-weight:600;color:var(--ink-faint);font-size:.7rem;}
+
+/* ---------- Gallery slider ---------- */
+.gallery-wrap{
+  margin-top: 34px;
+}
+.gallery-head{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  gap:20px;flex-wrap:wrap;margin-bottom:18px;
+}
+.gallery-controls{
+  display:flex;gap:10px;
+}
+.gallery-btn{
+  width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);
+  background:#fff;
+  color:var(--blue-700);
+  font-size:1.2rem;font-weight:800;
+  display:grid;place-items:center;
+  cursor:pointer;
+  box-shadow:var(--shadow);
+  transition:.25s;
+}
+.gallery-btn:hover{
+  background:var(--blue-600);
+  color:#fff;
+  border-color:var(--blue-600);
+  transform:translateY(-2px);
+  box-shadow:var(--shadow-lg);
+}
+.gallery-slider{
+  display:grid;
+  grid-auto-flow:column;
+  grid-auto-columns:minmax(250px, 31%);
+  gap:16px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  padding:6px 4px 18px;
+  scrollbar-width:thin;
+  scrollbar-color:var(--blue-300) var(--blue-050);
+}
+.gallery-slider::-webkit-scrollbar{height:8px;}
+.gallery-slider::-webkit-scrollbar-track{background:var(--blue-050);border-radius:999px;}
+.gallery-slider::-webkit-scrollbar-thumb{background:var(--blue-300);border-radius:999px;}
+.gallery-item{
+  scroll-snap-align:start;
+  margin:0;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  transition:transform .3s,box-shadow .3s;
+}
+.gallery-item:hover{
+  transform:translateY(-5px);
+  box-shadow:var(--shadow-lg);
+}
+.gallery-item img{
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  background:var(--blue-100);
+}
+.gallery-item figcaption{
+  padding:11px 13px;
+  font-size:.72rem;
+  color:var(--ink-faint);
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.gallery-item figcaption span{
+  color:var(--blue-600);
+  font-weight:800;
+}
+
+/* ---------- Timeline ---------- */
+.timeline{position:relative;padding-left:38px;}
+.timeline::before{
+  content:"";position:absolute;left:15px;top:6px;bottom:6px;width:2px;
+  background:linear-gradient(180deg,var(--blue-300),var(--mint-400));
+  border-radius:2px;
+}
+.tl-item{position:relative;padding-bottom:26px;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-dot{
+  position:absolute;left:-38px;top:4px;width:16px;height:16px;border-radius:50%;
+  background:#fff;border:3px solid var(--blue-500);
+  box-shadow:0 0 0 4px var(--blue-100);
+}
+.tl-item:nth-child(even) .tl-dot{border-color:var(--mint-500);box-shadow:0 0 0 4px var(--mint-200);}
+.tl-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);
+  padding:18px 20px;box-shadow:var(--shadow);transition:.3s;
+}
+.tl-card:hover{transform:translateX(4px);box-shadow:var(--shadow-lg);border-color:var(--blue-300);}
+.tl-card h4{font-size:.95rem;margin-bottom:6px;}
+.tl-card p{font-size:.85rem;margin:0;}
+.solution{
+  display:block;margin-top:10px;font-size:.82rem;color:#1c6d55;font-weight:700;
+  background:var(--mint-200);border-radius:8px;padding:9px 13px;
+  border-left:3px solid var(--mint-500);
+}
+.solution::before{content:"✔ Solution — ";font-weight:800;}
+
+/* ---------- Callouts ---------- */
+.callout{
+  border-left:4px solid var(--blue-400);background:var(--blue-050);
+  border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:20px 24px;
+}
+.callout.warn{border-left-color:var(--warn);background:#fdf8ec;}
+.callout h4{margin-bottom:8px;font-size:.95rem;}
+.callout p:last-child{margin-bottom:0;}
+.callout ul{margin:8px 0 0;padding-left:20px;color:var(--ink-soft);font-size:.87rem;}
+.callout li{margin-bottom:6px;}
+
+/* ---------- Clean lists ---------- */
+ul.clean{list-style:none;padding:0;margin:0;}
+ul.clean li{position:relative;padding-left:28px;margin-bottom:11px;font-size:.9rem;color:var(--ink-soft);}
+ul.clean li::before{
+  content:"";position:absolute;left:0;top:8px;width:12px;height:12px;border-radius:4px;
+  background:linear-gradient(135deg,var(--blue-400),var(--mint-400));
+}
+ul.clean li strong{color:var(--blue-900);}
+
+/* ---------- Reveal animations ---------- */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.8,.2,1);}
+.reveal.in{opacity:1;transform:none;}
+.stagger > .reveal:nth-child(1){transition-delay:.05s;}
+.stagger > .reveal:nth-child(2){transition-delay:.13s;}
+.stagger > .reveal:nth-child(3){transition-delay:.21s;}
+.stagger > .reveal:nth-child(4){transition-delay:.29s;}
+.stagger > .reveal:nth-child(5){transition-delay:.37s;}
+.stagger > .reveal:nth-child(6){transition-delay:.45s;}
+.stagger > .reveal:nth-child(7){transition-delay:.53s;}
+.stagger > .reveal:nth-child(8){transition-delay:.61s;}
+
+/* ---------- Divider ---------- */
+.rule{height:1px;background:var(--line);margin:36px 0;border:0;}
+
+/* ---------- Back to top ---------- */
+#toTop{
+  position:fixed;right:22px;bottom:22px;z-index:120;
+  width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--blue-600),var(--mint-500));
+  color:#fff;font-size:1.1rem;font-weight:800;
+  box-shadow:0 8px 24px rgba(46,143,174,.4);
+  opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;
+  transition:.3s;
+}
+#toTop.show{opacity:1;transform:none;pointer-events:auto;}
+#toTop:hover{transform:translateY(-3px) scale(1.05);}
+
+/* ---------- Footer ---------- */
+footer{background:var(--blue-900);color:#cfe9f3;padding:56px 0 30px;position:relative;overflow:hidden;}
+footer::before{
+  content:"";position:absolute;top:-120px;right:-80px;width:320px;height:320px;
+  border-radius:50%;background:radial-gradient(circle,rgba(127,216,192,.18),transparent 70%);
+}
+footer h3{color:#fff;}
+footer p{color:#a8cfdf;font-size:.88rem;}
+.footer-grid{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-bottom:36px;position:relative;z-index:2;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.14);padding-top:22px;
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-size:.76rem;color:#8fb8cb;position:relative;z-index:2;
+}
+.footer-logos{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:10px;}
+.footer-logos .logo-slot{background:rgba(255,255,255,.96);border-color:rgba(255,255,255,.35);}
+
+/* ---------- Conclusion highlight ---------- */
+.conclusion-card{
+  position:relative;background:#fff;border-radius:var(--radius);
+  padding:34px;border:1px solid var(--line);box-shadow:var(--shadow-lg);
+  overflow:hidden;
+}
+.conclusion-card::before{
+  content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;
+  background:linear-gradient(120deg,var(--blue-400),var(--mint-400),var(--blue-400));
+  background-size:300% 300%;
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  animation:borderShift 6s linear infinite;pointer-events:none;
+}
+@keyframes borderShift{0%{background-position:0% 50%;}100%{background-position:300% 50%;}}
+
+/* ---------- Responsive ---------- */
+@media (max-width:820px){
+  nav{width:100%;margin-left:0;order:3;justify-content:center;}
+  .bar-row{grid-template-columns:1fr;gap:4px;}
+  .bar-val{text-align:left;}
+  section{padding:56px 0;}
+  .logo-row{justify-content:center;text-align:center;}
+  .col-chart{gap:18px;}
+  .gallery-slider{grid-auto-columns:minmax(220px, 82%);}
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}
+  html{scroll-behavior:auto;}
+}
+
+/* ---------- Print ---------- */
+@media print{
+  header.topbar,#toTop,#scroll-progress{display:none;}
+  .reveal{opacity:1;transform:none;}
+  section{padding:28px 0;page-break-inside:avoid;}
+  body{font-size:11pt;}
+  .stat,.card,.pillar,.conclusion-card{box-shadow:none;}
+  .chart-card.pre .bar-fill{width:var(--w) !important;}
+  .chart-card.pre .col-fill{height:var(--h) !important;}
+  .ring.pre .ring-progress{stroke-dashoffset:var(--off) !important;}
+}
+</style>
+</head>
+<body>
+
+<!-- Scroll progress -->
+<div id="scroll-progress"></div>
+
+<!-- Shared SVG gradients -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gradRing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7cc4dd"/><stop offset="100%" stop-color="#2e8fae"/>
+    </linearGradient>
+    <linearGradient id="gradRingMint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7fd8c0"/><stop offset="100%" stop-color="#2e9e7a"/>
+    </linearGradient>
+    <linearGradient id="gradRingWarn" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2d79a"/><stop offset="100%" stop-color="#d99a1f"/>
+    </linearGradient>
+    <linearGradient id="gradRingBad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eebcbc"/><stop offset="100%" stop-color="#c85a5a"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- =========================================================
+     TOP BAR
+     ========================================================= -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="logo-slot" id="logo-scsd-top">
+        <img src="https://drive.google.com/thumbnail?id=1sfXpzByxp195pO6qsQ7MNmNHtQ2-p49m&sz=w300"
+             alt="SCSD Logo" referrerpolicy="no-referrer" />
+      </div>
+      <div class="brand-text">
+        Sudanese Consortium<br>for Surgical Development
+        <small>SAFE Program · Dongola</small>
+      </div>
+    </div>
+    <nav id="mainNav">
+      <a href="#program">Program</a>
+      <a href="#medical">Medical</a>
+      <a href="#quality">Quality</a>
+      <a href="#satisfaction">Patients</a>
+      <a href="#awareness">Awareness</a>
+      <a href="#media">Media</a>
+      <a href="#challenges">Challenges</a>
+      <a href="#lessons">Lessons</a>
+      <a href="#recommendations">Recommendations</a>
+    </nav>
+  </div>
+</header>
+
+<!-- =========================================================
+     COVER
+     ========================================================= -->
+<div class="cover">
+  <div class="orb o1"></div>
+  <div class="orb o2"></div>
+  <div class="orb o3"></div>
+
+  <div class="wrap">
+
+    <div class="logo-row">
+      <div class="logo-pair">
+        <div class="logo-slot" id="logo-scsd-cover">
+          <img src="https://drive.google.com/thumbnail?id=1sfXpzByxp195pO6qsQ7MNmNHtQ2-p49m&sz=w300"
+               alt="SCSD Logo" referrerpolicy="no-referrer" />
+        </div>
+        <div class="logo-divider"></div>
+        <div class="logo-slot" id="logo-donor-cover">
+          <img src="https://drive.google.com/thumbnail?id=1pudR7UsmCaLqNutMHSAn9D_V1PRAR7D1&sz=w300"
+               alt="Donor Logo" referrerpolicy="no-referrer" />
+        </div>
+      </div>
+      <div class="chip">Final Report · Northern State</div>
+    </div>
+
+    <h1>Restoring life-saving<br><span class="grad">vascular access in Dongola</span></h1>
+    <p class="subtitle">
+      The SAFE Program — implemented by the Sudanese Consortium for Surgical Development
+      in partnership with Abdullah Bin Aljumaih Diabetic Hospital and the Dongola Dialysis
+      Center — delivered 62 arteriovenous fistula surgeries in six intensive days, alongside
+      training, quality-improvement research and a wide community awareness campaign.
+    </p>
+
+    <div class="pulse-wrap">
+      <svg class="pulse-wave" viewBox="0 0 900 56" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 28 H160 L182 8 L204 48 L226 28 H340 L362 14 L384 42 L406 28 H620 L642 10 L664 46 L686 28 H900"/>
+      </svg>
+    </div>
+
+    <div class="meta-chips">
+      <span class="chip">📍 Dongola, Northern State</span>
+      <span class="chip">🗓️ 6 days implementation · 3 months preparation</span>
+      <span class="chip">👥 44 team members</span>
+      <span class="chip">🏥 2 partner hospitals</span>
+    </div>
+
+    <!-- HERO STATS -->
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="num" data-count="62">0</div>
+        <div class="label">AV fistula surgeries</div>
+        <div class="note">Over six days of surgical activity</div>
+      </div>
+      <div class="stat">
+        <div class="num"><span data-count="95.2" data-decimals="1">0</span><small>%</small></div>
+        <div class="label">Procedural success rate</div>
+        <div class="note">59 successful of 62 performed</div>
+      </div>
+      <div class="stat">
+        <div class="num" data-count="310">0</div>
+        <div class="label">Reached directly</div>
+        <div class="note">Patients and caregivers</div>
+      </div>
+      <div class="stat">
+        <div class="num"><span data-count="7000">0</span><small>+</small></div>
+        <div class="label">Reached via television</div>
+        <div class="note">Indirect community outreach</div>
+      </div>
+      <div class="stat">
+        <div class="num"><span data-count="267">0</span><small>K+</small></div>
+        <div class="label">Digital views</div>
+        <div class="note">21,400+ engagements</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- =========================================================
+     1. PROGRAM OVERVIEW
+     ========================================================= -->
+<section id="program">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">01 · The Program</span>
+      <h2>Three pillars, one goal: safe and sustainable dialysis access</h2>
+      <p class="lead">
+        The AV Fistula Program was designed to improve vascular access services for patients
+        with chronic kidney disease requiring haemodialysis, and to reduce long-term reliance
+        on central venous catheters — which carry higher risks of infection, thrombosis and
+        stenosis.
+      </p>
+    </div>
+
+    <div class="grid-3 stagger">
+      <div class="pillar reveal">
+        <div class="icon">
+          <svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="8.5"/></svg>
+        </div>
+        <h3>Clinical service delivery</h3>
+        <p>AV fistula surgery for dialysis patients, delivered by a specialised surgical team
+           at Abdullah Bin Aljumaih Diabetic Hospital and the Dongola Dialysis Center.</p>
+      </div>
+      <div class="pillar reveal">
+        <div class="icon">
+          <svg viewBox="0 0 24 24"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg>
+        </div>
+        <h3>Capacity building &amp; training</h3>
+        <p>Practical training for surgical residents and dialysis nurses, strengthening local
+           capability to sustain vascular access services after the campaign.</p>
+      </div>
+      <div class="pillar reveal">
+        <div class="icon">
+          <svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg>
+        </div>
+        <h3>Community awareness &amp; media</h3>
+        <p>Public education on kidney disease, the benefits of AV fistula as first-choice
+           access, and the risks of long-term catheter use.</p>
+      </div>
+    </div>
+
+    <hr class="rule">
+
+    <div class="reveal">
+      <h3>Human resources deployed</h3>
+      <p class="lead" style="margin-bottom:22px;">
+        A dedicated multidisciplinary team was mobilised to ensure smooth implementation
+        across clinical, logistical, training and media activities.
+      </p>
+    </div>
+
+    <div class="grid-4 stagger">
+      <div class="card reveal"><div class="num" style="font-size:1.9rem;font-weight:800;color:var(--blue-700);" data-count="3">0</div><h3 style="font-size:.95rem;margin:4px 0 0;">Surgeons</h3><p style="margin:0;font-size:.82rem;">Leading procedures and clinical outcomes</p></div>
+      <div class="card reveal"><div class="num" style="font-size:1.9rem;font-weight:800;color:var(--blue-700);" data-count="2">0</div><h3 style="font-size:.95rem;margin:4px 0 0;">Medical Doctors</h3><p style="margin:0;font-size:.82rem;">Patient evaluation and follow-up</p></div>
+      <div class="card reveal"><div class="num" style="font-size:1.9rem;font-weight:800;color:var(--blue-700);" data-count="1">0</div><h3 style="font-size:.95rem;margin:4px 0 0;">Project Manager</h3><p style="margin:0;font-size:.82rem;">Coordinating overall operations</p></div>
+      <div class="card reveal"><div class="num" style="font-size:1.9rem;font-weight:800;color:var(--blue-700);" data-count="1">0</div><h3 style="font-size:.95rem;margin:4px 0 0;">Project Coordinator</h3><p style="margin:0;font-size:.82rem;">Supervising daily field activities</p></div>
+      <div class="card reveal"><div class="num" style="font-size:1.9rem;font-weight:800;color:var(--blue-700);" data-count="1">0</div><h3 style="font-size:.95rem;margin:4px 0 0;">Finance Officer</h3><p style="margin:0;font-size:.82rem;">Financial resources and reporting</p></div>
+      <div class="card reveal"><div class="num" style="font-size:1.9rem;font-weight:800;color:var(--blue-700);" data-count="3">0</div><h3 style="font-size:.95rem;margin:4px 0 0;">Team Leaders</h3><p style="margin:0;font-size:.82rem;">Logistics, media and quality improvement</p></div>
+      <div class="card reveal"><div class="num" style="font-size:1.9rem;font-weight:800;color:var(--blue-700);" data-count="33">0</div><h3 style="font-size:.95rem;margin:4px 0 0;">Team Members</h3><p style="margin:0;font-size:.82rem;">Clinical, logistical, training and media support</p></div>
+      <div class="card reveal" style="border-color:var(--blue-300);background:var(--blue-050);">
+        <div class="num" style="font-size:1.9rem;font-weight:800;color:var(--blue-800);" data-count="44">0</div>
+        <h3 style="font-size:.95rem;margin:4px 0 0;">Total team</h3>
+        <p style="margin:0;font-size:.82rem;">Mobilised for the campaign</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     2. MEDICAL REPORT
+     ========================================================= -->
+<section id="medical">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">02 · Medical Report</span>
+      <h2>Surgical outcomes: 62 fistulas, 95.2% success</h2>
+      <p class="lead">
+        During the surgical campaign, 62 arteriovenous (AV) fistula surgeries were performed
+        for patients requiring haemodialysis access. The outcome reflects a high procedural
+        success rate, consistent with internationally reported results for AV fistula creation,
+        particularly in resource-limited settings.
+      </p>
+    </div>
+
+    <div class="grid-2" style="align-items:center;">
+      <div class="ring-item reveal">
+        <div class="ring" style="--off:15.7;width:200px;height:200px;">
+          <svg viewBox="0 0 120 120">
+            <circle class="ring-bg" cx="60" cy="60" r="52"/>
+            <circle class="ring-progress" cx="60" cy="60" r="52" stroke="url(#gradRing)"/>
+          </svg>
+          <div class="ring-center">
+            <strong style="font-size:2rem;">95.2%</strong>
+            <span>Procedural success</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:8px;font-size:.82rem;">
+          <span style="display:flex;align-items:center;gap:7px;color:var(--ink-soft);">
+            <span style="width:11px;height:11px;border-radius:3px;background:var(--blue-500);"></span>59 successful
+          </span>
+          <span style="display:flex;align-items:center;gap:7px;color:var(--ink-soft);">
+            <span style="width:11px;height:11px;border-radius:3px;background:var(--blue-200);"></span>3 unsuccessful
+          </span>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <h3>Unsuccessful cases</h3>
+        <div style="display:flex;align-items:baseline;gap:10px;margin:6px 0 14px;">
+          <span style="font-size:2.2rem;font-weight:800;color:var(--blue-700);" data-count="3">0</span>
+          <span style="font-size:.85rem;color:var(--ink-faint);font-weight:700;">cases did not succeed</span>
+        </div>
+        <div class="callout warn">
+          <h4>Documented reason</h4>
+          <p>Poor vascular quality and inadequate veins unsuitable for fistula creation.
+             These patients require alternative access planning and closer follow-up.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top:26px;">
+      <div class="stat reveal"><div class="num" data-count="62">0</div><div class="label">Total surgeries performed</div></div>
+      <div class="stat reveal"><div class="num" data-count="59">0</div><div class="label">Successful procedures</div></div>
+      <div class="stat reveal"><div class="num"><span data-count="95.2" data-decimals="1">0</span><small>%</small></div><div class="label">Overall success rate</div></div>
+    </div>
+
+    <div class="callout reveal" style="margin-top:28px;">
+      <h4>Why AV fistula first?</h4>
+      <p>
+        An arteriovenous fistula remains the preferred vascular access for haemodialysis.
+        Compared with central venous catheters, a mature fistula carries substantially lower
+        risks of infection, thrombosis and central venous stenosis — and it lasts longer.
+        Building local surgical capacity to create fistulas is therefore a direct investment
+        in patient survival and quality of life.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     3. QUALITY IMPROVEMENT
+     ========================================================= -->
+<section id="quality">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">03 · Quality Improvement &amp; Research</span>
+      <h2>Structured follow-up of every patient</h2>
+      <p class="lead">
+        The Quality Improvement and Clinical Research Teams are conducting structured
+        follow-up monitoring of patients who underwent surgery to assess AV fistula
+        maturation, study long-term determinants of successful maturation, and monitor
+        possible complications.
+      </p>
+    </div>
+
+    <div class="grid-4 stagger" style="margin-bottom:32px;">
+      <div class="card reveal"><h3 style="font-size:.95rem;">🎯 Maturation</h3><p style="font-size:.84rem;margin:0;">Assess the AV fistula maturation rate after creation.</p></div>
+      <div class="card reveal"><h3 style="font-size:.95rem;">🔬 Determinants</h3><p style="font-size:.84rem;margin:0;">Study long-term determinants of successful maturation.</p></div>
+      <div class="card reveal"><h3 style="font-size:.95rem;">⚠️ Complications</h3><p style="font-size:.84rem;margin:0;">Monitor failure of maturation, thrombosis, infection and vascular complications.</p></div>
+      <div class="card reveal"><h3 style="font-size:.95rem;">📊 Evidence</h3><p style="font-size:.84rem;margin:0;">Generate audit data for research and service improvement.</p></div>
+    </div>
+
+    <div class="callout reveal">
+      <h4>Preliminary quality-improvement cohort — status update</h4>
+      <p>
+        The QI database currently holds structured records for a subset of the operated cohort
+        (28 patient records linked to 29 unique patients identified across the satisfaction form).
+        Follow-up is ongoing. The figures below are <strong>preliminary programme-monitoring
+        signals</strong>, not final clinical outcomes, and denominators differ by field because
+        some data points are still being collected.
+      </p>
+    </div>
+
+    <hr class="rule">
+
+    <h3 class="reveal">Access characteristics</h3>
+    <div class="grid-2" style="margin-top:18px;">
+      <div class="card chart-card reveal">
+        <div class="chart-title">Fistula type (n = 26 documented)</div>
+        <div class="bar-row">
+          <span class="bar-label">Brachiocephalic</span>
+          <span class="bar-track"><span class="bar-fill" style="--w:73.1%;--d:.05s;"></span></span>
+          <span class="bar-val">73.1%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Radiocephalic</span>
+          <span class="bar-track"><span class="bar-fill" style="--w:23.1%;--d:.15s;"></span></span>
+          <span class="bar-val">23.1%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Brachiobasilic</span>
+          <span class="bar-track"><span class="bar-fill" style="--w:3.8%;--d:.25s;"></span></span>
+          <span class="bar-val">3.8%</span>
+        </div>
+      </div>
+
+      <div class="card chart-card reveal">
+        <div class="chart-title">Arm used (n = 26 documented)</div>
+        <div class="bar-row">
+          <span class="bar-label">Left arm</span>
+          <span class="bar-track"><span class="bar-fill" style="--w:61.5%;--d:.05s;"></span></span>
+          <span class="bar-val">61.5%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Right arm</span>
+          <span class="bar-track"><span class="bar-fill" style="--w:38.5%;--d:.15s;"></span></span>
+          <span class="bar-val">38.5%</span>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="reveal" style="margin-top:34px;">Maturation and function</h3>
+    <div class="grid-2" style="margin-top:18px;">
+      <div class="card chart-card reveal">
+        <div class="chart-title">Maturation / first cannulation (n = 24)</div>
+        <div class="bar-row">
+          <span class="bar-label">Achieved</span>
+          <span class="bar-track"><span class="bar-fill mint" style="--w:79.2%;--d:.05s;"></span></span>
+          <span class="bar-val">79.2%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Not achieved</span>
+          <span class="bar-track"><span class="bar-fill warn" style="--w:16.7%;--d:.15s;"></span></span>
+          <span class="bar-val">16.7%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Not yet attempted</span>
+          <span class="bar-track"><span class="bar-fill" style="--w:4.2%;--d:.25s;"></span></span>
+          <span class="bar-val">4.2%</span>
+        </div>
+      </div>
+
+      <div class="card chart-card reveal">
+        <div class="chart-title">Currently functional (n = 19)</div>
+        <div class="bar-row">
+          <span class="bar-label">Functional</span>
+          <span class="bar-track"><span class="bar-fill mint" style="--w:73.7%;--d:.05s;"></span></span>
+          <span class="bar-val">73.7%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Non-functional</span>
+          <span class="bar-track"><span class="bar-fill bad" style="--w:26.3%;--d:.15s;"></span></span>
+          <span class="bar-val">26.3%</span>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="reveal" style="margin-top:34px;">Time to first use — a bimodal pattern</h3>
+    <div class="card chart-card reveal" style="margin-top:18px;">
+      <div class="chart-title">Weeks from creation to first cannulation (n = 18 numeric)</div>
+      <div class="col-chart">
+        <div class="col">
+          <span class="col-val">56%</span>
+          <div class="col-track"><div class="col-fill" style="--h:56%;--d:.05s;"></div></div>
+          <span class="col-label">≤ 8 weeks<br><small style="font-weight:600;color:var(--ink-faint);">10 patients</small></span>
+        </div>
+        <div class="col">
+          <span class="col-val">44%</span>
+          <div class="col-track"><div class="col-fill warn" style="--h:44%;--d:.2s;"></div></div>
+          <span class="col-label">≥ 31 weeks<br><small style="font-weight:600;color:var(--ink-faint);">8 patients</small></span>
+        </div>
+      </div>
+      <p style="margin-top:18px;font-size:.82rem;color:var(--ink-faint);text-align:center;">
+        Median ≈ 19.4 weeks · Mean ≈ 17.2 weeks. The bimodal distribution suggests two
+        distinct pathways: early successful maturation and delayed use — an important target
+        for the next phase of follow-up.
+      </p>
+    </div>
+
+    <h3 class="reveal" style="margin-top:34px;">Safety and surveillance indicators</h3>
+    <div class="table-wrap reveal" style="margin-top:18px;">
+      <table>
+        <thead>
+          <tr><th>Indicator</th><th>Result</th><th>Denominator / note</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Primary patency loss</strong></td><td>16.0% (4 of 25)</td><td>Documented QI records</td></tr>
+          <tr><td><strong>Thrombosis</strong></td><td>4.2% (1 of 24)</td><td>Documented QI records</td></tr>
+          <tr><td><strong>Steal syndrome</strong></td><td>0 documented</td><td>25 records assessed</td></tr>
+          <tr><td><strong>Aneurysm</strong></td><td>29.2% (7 of 24)</td><td>Documented QI records</td></tr>
+          <tr><td><strong>Infection episodes</strong></td><td>1 episode in 4 of 12 recorded</td><td>33.3% of records with data</td></tr>
+          <tr><td><strong>Hematoma</strong></td><td>1 documented</td><td>Known records</td></tr>
+          <tr><td><strong>Intervention required</strong></td><td>4.0% (1 of 25)</td><td>Documented QI records</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="reveal" style="margin-top:34px;">Cannulation practice</h3>
+    <div class="grid-2" style="margin-top:18px;">
+      <div class="card chart-card reveal">
+        <div class="chart-title">Cannulation technique (n = 23)</div>
+        <div class="bar-row">
+          <span class="bar-label">Buttonhole</span>
+          <span class="bar-track"><span class="bar-fill" style="--w:87%;--d:.05s;"></span></span>
+          <span class="bar-val">87.0%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Rope ladder</span>
+          <span class="bar-track"><span class="bar-fill" style="--w:13%;--d:.15s;"></span></span>
+          <span class="bar-val">13.0%</span>
+        </div>
+      </div>
+      <div class="card chart-card reveal">
+        <div class="chart-title">Site rotation documented (n = 15)</div>
+        <div class="bar-row">
+          <span class="bar-label">Yes</span>
+          <span class="bar-track"><span class="bar-fill mint" style="--w:80%;--d:.05s;"></span></span>
+          <span class="bar-val">80.0%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">No</span>
+          <span class="bar-track"><span class="bar-fill bad" style="--w:20%;--d:.15s;"></span></span>
+          <span class="bar-val">20.0%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout warn reveal" style="margin-top:26px;">
+      <h4>Data completeness note</h4>
+      <p>
+        Several QI fields are still sparsely populated — for example, needle gauge is documented
+        in only 3 records, and site rotation in 15 of 28. The QI team is actively completing
+        these fields as follow-up continues. We present these figures transparently so that
+        the donor can track progress as the database matures.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     4. PATIENT SATISFACTION
+     ========================================================= -->
+<section id="satisfaction">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">04 · Patient Experience</span>
+      <h2>96% of responding patients rated their care positively</h2>
+      <p class="lead">
+        Patient satisfaction was captured through a structured questionnaire covering
+        registration, instructions, waiting time, surgical care, risk explanation, cleanliness,
+        post-care instructions, follow-up and overall experience. Of 26 completed forms,
+        25 gave a positive overall rating.
+      </p>
+    </div>
+
+    <div class="ring-grid" style="margin-bottom:34px;">
+      <div class="ring-item reveal">
+        <div class="ring" style="--off:12.4;">
+          <svg viewBox="0 0 120 120">
+            <circle class="ring-bg" cx="60" cy="60" r="52"/>
+            <circle class="ring-progress" cx="60" cy="60" r="52" stroke="url(#gradRingMint)"/>
+          </svg>
+          <div class="ring-center"><strong>96.2%</strong><span>Positive overall</span></div>
+        </div>
+      </div>
+      <div class="ring-item reveal">
+        <div class="ring" style="--off:37.6;">
+          <svg viewBox="0 0 120 120">
+            <circle class="ring-bg" cx="60" cy="60" r="52"/>
+            <circle class="ring-progress" cx="60" cy="60" r="52" stroke="url(#gradRing)"/>
+          </svg>
+          <div class="ring-center"><strong>88.5%</strong><span>Would recommend</span></div>
+        </div>
+      </div>
+      <div class="ring-item reveal">
+        <div class="ring" style="--off:25.2;">
+          <svg viewBox="0 0 120 120">
+            <circle class="ring-bg" cx="60" cy="60" r="52"/>
+            <circle class="ring-progress" cx="60" cy="60" r="52" stroke="url(#gradRingMint)"/>
+          </svg>
+          <div class="ring-center"><strong>92.3%</strong><span>Post-care clear</span></div>
+        </div>
+      </div>
+      <div class="ring-item reveal">
+        <div class="ring" style="--off:87.9;">
+          <svg viewBox="0 0 120 120">
+            <circle class="ring-bg" cx="60" cy="60" r="52"/>
+            <circle class="ring-progress" cx="60" cy="60" r="52" stroke="url(#gradRing)"/>
+          </svg>
+          <div class="ring-center"><strong>73.1%</strong><span>Cleanliness excellent</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card chart-card reveal">
+        <div class="chart-title">Overall satisfaction (n = 26)</div>
+        <div class="bar-row"><span class="bar-label">Very satisfied</span><span class="bar-track"><span class="bar-fill mint" style="--w:84.6%;--d:.05s;"></span></span><span class="bar-val">84.6%</span></div>
+        <div class="bar-row"><span class="bar-label">Satisfied</span><span class="bar-track"><span class="bar-fill" style="--w:11.5%;--d:.15s;"></span></span><span class="bar-val">11.5%</span></div>
+        <div class="bar-row"><span class="bar-label">Dissatisfied</span><span class="bar-track"><span class="bar-fill bad" style="--w:3.8%;--d:.25s;"></span></span><span class="bar-val">3.8%</span></div>
+      </div>
+
+      <div class="card chart-card reveal">
+        <div class="chart-title">Registration experience (n = 26)</div>
+        <div class="bar-row"><span class="bar-label">Very satisfied</span><span class="bar-track"><span class="bar-fill mint" style="--w:76.9%;--d:.05s;"></span></span><span class="bar-val">76.9%</span></div>
+        <div class="bar-row"><span class="bar-label">Satisfied</span><span class="bar-track"><span class="bar-fill" style="--w:11.5%;--d:.15s;"></span></span><span class="bar-val">11.5%</span></div>
+        <div class="bar-row"><span class="bar-label">Neutral</span><span class="bar-track"><span class="bar-fill warn" style="--w:11.5%;--d:.25s;"></span></span><span class="bar-val">11.5%</span></div>
+      </div>
+
+      <div class="card chart-card reveal">
+        <div class="chart-title">Waiting time (n = 23 answered)</div>
+        <div class="bar-row"><span class="bar-label">Excellent</span><span class="bar-track"><span class="bar-fill mint" style="--w:39.1%;--d:.05s;"></span></span><span class="bar-val">39.1%</span></div>
+        <div class="bar-row"><span class="bar-label">Good</span><span class="bar-track"><span class="bar-fill" style="--w:43.5%;--d:.15s;"></span></span><span class="bar-val">43.5%</span></div>
+        <div class="bar-row"><span class="bar-label">Fair</span><span class="bar-track"><span class="bar-fill warn" style="--w:17.4%;--d:.25s;"></span></span><span class="bar-val">17.4%</span></div>
+      </div>
+
+      <div class="card chart-card reveal">
+        <div class="chart-title">Risks explained (n = 24 answered)</div>
+        <div class="bar-row"><span class="bar-label">Yes</span><span class="bar-track"><span class="bar-fill mint" style="--w:75%;--d:.05s;"></span></span><span class="bar-val">75.0%</span></div>
+        <div class="bar-row"><span class="bar-label">Somewhat</span><span class="bar-track"><span class="bar-fill warn" style="--w:4.2%;--d:.15s;"></span></span><span class="bar-val">4.2%</span></div>
+        <div class="bar-row"><span class="bar-label">No</span><span class="bar-track"><span class="bar-fill bad" style="--w:20.8%;--d:.25s;"></span></span><span class="bar-val">20.8%</span></div>
+      </div>
+    </div>
+
+    <div class="callout reveal" style="margin-top:26px;">
+      <h4>What patients told us — free-text suggestions</h4>
+      <ul>
+        <li><strong>Waiting time</strong> — reduce waiting before surgery and consultation.</li>
+        <li><strong>Facility comfort</strong> — air-conditioning and cooling of hospital wards.</li>
+        <li><strong>Local capacity</strong> — provide medical equipment and specialist staff within Dongola, so patients do not travel.</li>
+        <li><strong>No complaints</strong> — several patients recorded "Nothing" when asked for suggestions.</li>
+      </ul>
+    </div>
+
+    <div class="callout warn reveal" style="margin-top:18px;">
+      <h4>Follow-up status (preliminary)</h4>
+      <p>
+        Where follow-up status is documented (n = 14), 11 patients are alive on dialysis,
+        2 are deceased and 1 has been transplanted. Follow-up satisfaction is positive in
+        82.4% of documented responses. Completion of outstanding follow-up records is a
+        priority for the QI team.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     5. AWARENESS
+     ========================================================= -->
+<section id="awareness">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">05 · Community Awareness</span>
+      <h2>Educating patients, families and the wider public</h2>
+      <p class="lead">
+        The awareness component focused on educating patients, families and the general public
+        about the importance of arteriovenous fistula as the preferred vascular access for
+        dialysis, the risks associated with long-term catheter use, and proper postoperative
+        care of AV fistulas.
+      </p>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:26px;">
+      <div class="card reveal" style="border-top:4px solid var(--blue-400);text-align:center;padding:34px;">
+        <div style="font-size:3rem;font-weight:800;color:var(--blue-700);line-height:1;" data-count="310">0</div>
+        <h3 style="margin-top:10px;">Direct outreach</h3>
+        <p style="margin:0;">individuals reached through awareness sessions, including patients and their caregivers.</p>
+      </div>
+      <div class="card reveal" style="border-top:4px solid var(--mint-400);text-align:center;padding:34px;">
+        <div style="font-size:3rem;font-weight:800;color:var(--blue-700);line-height:1;"><span data-count="7000">0</span><small style="font-size:.5em;">+</small></div>
+        <h3 style="margin-top:10px;">Indirect outreach</h3>
+        <p style="margin:0;">people reached through television awareness programmes broadcast on the Northern State local TV channel.</p>
+      </div>
+    </div>
+
+    <div class="card chart-card reveal">
+      <div class="chart-title">Reach comparison (logarithmic scale)</div>
+      <div class="bar-row">
+        <span class="bar-label">Direct sessions</span>
+        <span class="bar-track"><span class="bar-fill" style="--w:18%;--d:.05s;"></span></span>
+        <span class="bar-val">310</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">TV broadcast</span>
+        <span class="bar-track"><span class="bar-fill mint" style="--w:88%;--d:.15s;"></span></span>
+        <span class="bar-val">7,000+</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Digital views</span>
+        <span class="bar-track"><span class="bar-fill" style="--w:100%;--d:.25s;"></span></span>
+        <span class="bar-val">267,000+</span>
+      </div>
+    </div>
+
+    <div class="callout reveal" style="margin-top:24px;">
+      <h4>Why awareness matters</h4>
+      <p>
+        In many communities, patients present late with catheters already in place, and the
+        concept of "planning" vascular access in advance is unfamiliar. Combining direct
+        sessions with broadcast media multiplies reach and helps shift the conversation toward
+        proactive, planned fistula creation.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     6. MEDIA
+     ========================================================= -->
+<section id="media">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">06 · Media &amp; Digital</span>
+      <h2>Strong online visibility over six days of coverage</h2>
+      <p class="lead">
+        The media team managed the visual identity of the initiative, communicated the
+        programme's message to the community, and built the digital presence of the campaign.
+      </p>
+    </div>
+
+    <div class="stat-grid" style="margin-bottom:34px;">
+      <div class="stat reveal"><div class="num"><span data-count="267">0</span><small>K+</small></div><div class="label">Total views</div></div>
+      <div class="stat reveal"><div class="num"><span data-count="21400">0</span><small>+</small></div><div class="label">Total engagements</div></div>
+      <div class="stat reveal"><div class="num"><span data-count="7">0</span><small>%+</small></div><div class="label">Increase in followers</div></div>
+      <div class="stat reveal"><div class="num"><span data-count="90">0</span><small>+</small></div><div class="label">Professional photographs</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <h3>Media production</h3>
+        <ul class="clean">
+          <li><strong>10+</strong> social media awareness posters produced</li>
+          <li><strong>90+</strong> professional photographs documenting programme activities</li>
+          <li><strong>2</strong> main video reports covering the programme and its outcomes</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>Printed awareness materials</h3>
+        <ul class="clean">
+          <li><strong>120</strong> A3 posters</li>
+          <li><strong>200</strong> bifold &amp; trifold brochures (SCSD / SAFE)</li>
+          <li><strong>200</strong> giveaway stickers</li>
+          <li>Additional roll-ups, banners and brochures designed and used in the field</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ===== GALLERY SLIDER ===== -->
+    <div class="gallery-wrap reveal">
+      <div class="gallery-head">
+        <div>
+          <h3>Campaign gallery</h3>
+          <p class="lead" style="margin-bottom:0;">Slide left and right to browse photographs from the SAFE Program in Dongola.</p>
+        </div>
+        <div class="gallery-controls">
+          <button class="gallery-btn" id="galleryPrev" aria-label="Previous images">←</button>
+          <button class="gallery-btn" id="galleryNext" aria-label="Next images">→</button>
+        </div>
+      </div>
+
+      <div class="gallery-slider" id="gallerySlider">
+        <figure class="gallery-item"><img src="https://drive.google.com/thumbnail?id=1RR0ccBKT_Kc3mj57P3rTFF1tD1q6aUJg&sz=w1200" alt="SAFE Program photo 1" loading="lazy" referrerpolicy="no-referrer"><figcaption><span>01</span> Campaign photograph</figcaption></figure>
+        <figure class="gallery-item"><img src="https://drive.google.com/thumbnail?id=1N-_tkv72asjIDDRtHsuqjDbCy-NOx1K_&sz=w1200" alt="SAFE Program photo 2" loading="lazy" referrerpolicy="no-referrer"><figcaption><span>02</span> Campaign photograph</figcaption></figure>
+        <figure class="gallery-item"><img src="https://drive.google.com/thumbnail?id=1WERuSYxA3KHflACy7SiTj7pD66RSObMj&sz=w1200" alt="SAFE Program photo 3" loading="lazy" referrerpolicy="no-referrer"><figcaption><span>03</span> Campaign photograph</figcaption></figure>
+        <figure class="gallery-item"><img src="https://drive.google.com/thumbnail?id=1Jy2W7TgebH0DknyBbh6k9TK4FcYksmzX&sz=w1200" alt="SAFE Program photo 4" loading="lazy" referrerpolicy="no-referrer"><figcaption><span>04</span> Campaign photograph</figcaption></figure>
+        <figure class="gallery-item"><img src="https://drive.google.com/thumbnail?id=1HULgeszfrpZ0vVpqv1f-6N9mIlpLZN6d&sz=w1200" alt="SAFE Program photo 5" loading="lazy" referrerpolicy="no-referrer"><figcaption><span>05</span> Campaign photograph</figcaption></figure>
+        <figure class="gallery-item"><img src="https://drive.google.com/thumbnail?id=1QqyOADGJaAvx8NKcy7BPXN5f2zeofMVO&sz=w1200" alt="SAFE Program photo 6" loading="lazy" referrerpolicy="no-referrer"><figcaption><span>06</span> Campaign photograph</figcaption></figure>
+        <figure class="gallery-item"><img src="https://drive.google.com/thumbnail?id=1WLCsDrlSV-jMURy673ETE1DHWEblsk1h&sz=w1200" alt="SAFE Program photo 7" loading="lazy" referrerpolicy="no-referrer"><figcaption><span>07</span> Campaign photograph</figcaption></figure>
+        <figure class="gallery-item"><img src="https://drive.google.com/thumbnail?id=17Tbf0ORGwpnBf95dzwgqsrOhUfhZCU2h&sz=w1200" alt="SAFE Program photo 8" loading="lazy" referrerpolicy="no-referrer"><figcaption><span>08</span> Campaign photograph</figcaption></figure>
+        <figure class="gallery-item"><img src="https://drive.google.com/thumbnail?id=191Ix7lpxcm4pxFad3JV97_MrSD8Bi-q0&sz=w1200" alt="SAFE Program photo 9" loading="lazy" referrerpolicy="no-referrer"><figcaption><span>09</span> Campaign photograph</figcaption></figure>
+        <figure class="gallery-item"><img src="https://drive.google.com/thumbnail?id=18fhZ_5cVdkWDF7cn8I0Gv4HhLv28kElA&sz=w1200" alt="SAFE Program photo 10" loading="lazy" referrerpolicy="no-referrer"><figcaption><span>10</span> Campaign photograph</figcaption></figure>
+        <figure class="gallery-item"><img src="https://drive.google.com/thumbnail?id=1hGrIm4gVMo8xO7sNHqsu_mPZ8uvprgxa&sz=w1200" alt="SAFE Program photo 11" loading="lazy" referrerpolicy="no-referrer"><figcaption><span>11</span> Campaign photograph</figcaption></figure>
+        <figure class="gallery-item"><img src="https://drive.google.com/thumbnail?id=1HSPzqztz4MRYExMBsZHVeO1gb_jopnHO&sz=w1200" alt="SAFE Program photo 12" loading="lazy" referrerpolicy="no-referrer"><figcaption><span>12</span> Campaign photograph</figcaption></figure>
+        <figure class="gallery-item"><img src="https://drive.google.com/thumbnail?id=1tu0AOJrykbCPolmFIOdsfgaHp_4P57dN&sz=w1200" alt="SAFE Program photo 13" loading="lazy" referrerpolicy="no-referrer"><figcaption><span>13</span> Campaign photograph</figcaption></figure>
+        <figure class="gallery-item"><img src="https://drive.google.com/thumbnail?id=1NRrB-WCCPU0rdFTLaPdevjPiSmntBTDQ&sz=w1200" alt="SAFE Program photo 14" loading="lazy" referrerpolicy="no-referrer"><figcaption><span>14</span> Campaign photograph</figcaption></figure>
+        <figure class="gallery-item"><img src="https://drive.google.com/thumbnail?id=1X6WtQBMMPigmpI8MI_HownWd3icvFGyx&sz=w1200" alt="SAFE Program photo 15" loading="lazy" referrerpolicy="no-referrer"><figcaption><span>15</span> Campaign photograph</figcaption></figure>
+        <figure class="gallery-item"><img src="https://drive.google.com/thumbnail?id=1R_ygl7xBbIUE_aZmOLg4z_EhhQIFDLIF&sz=w1200" alt="SAFE Program photo 16" loading="lazy" referrerpolicy="no-referrer"><figcaption><span>16</span> Campaign photograph</figcaption></figure>
+        <figure class="gallery-item"><img src="https://drive.google.com/thumbnail?id=1BUA2mQvlw57iIn4qWU8cotCK2Tbvrk1S&sz=w1200" alt="SAFE Program photo 17" loading="lazy" referrerpolicy="no-referrer"><figcaption><span>17</span> Campaign photograph</figcaption></figure>
+        <figure class="gallery-item"><img src="https://drive.google.com/thumbnail?id=1ZMjpLtC9eeM0-y62dRyuwhnKchEu0Suv&sz=w1200" alt="SAFE Program photo 18" loading="lazy" referrerpolicy="no-referrer"><figcaption><span>18</span> Campaign photograph</figcaption></figure>
+        <figure class="gallery-item"><img src="https://drive.google.com/thumbnail?id=1cvigZmEDoEUdz_R6EXYRNR7PGn_1RW0c&sz=w1200" alt="SAFE Program photo 19" loading="lazy" referrerpolicy="no-referrer"><figcaption><span>19</span> Campaign photograph</figcaption></figure>
+        <figure class="gallery-item"><img src="https://drive.google.com/thumbnail?id=1THvxq89x-vjwjsAu5vnXlNpYTBaXu5m6&sz=w1200" alt="SAFE Program photo 20" loading="lazy" referrerpolicy="no-referrer"><figcaption><span>20</span> Campaign photograph</figcaption></figure>
+      </div>
+    </div>
+
+    <!-- VIDEO PLACEHOLDERS -->
+    <h3 class="reveal" style="margin-top:38px;">Video reports</h3>
+    <p class="lead reveal" style="margin-bottom:20px;">Insert video links below.</p>
+
+    <div class="grid-2" style="margin-top:22px;">
+      <div class="media-slot video reveal" id="video-1">
+        <span class="slot-tag">Video 01</span>
+        <div>
+          <div class="slot-icon" style="margin:0 auto 12px;">
+            <svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>
+          </div>
+          <strong>Video slot — programme report</strong>
+          <small>Embed YouTube / MP4 / iframe link here</small>
+        </div>
+      </div>
+
+      <div class="media-slot video reveal" id="video-2">
+        <span class="slot-tag">Video 02</span>
+        <div>
+          <div class="slot-icon" style="margin:0 auto 12px;">
+            <svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>
+          </div>
+          <strong>Video slot — patient stories</strong>
+          <small>Embed YouTube / MP4 / iframe link here</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     7. CHALLENGES
+     ========================================================= -->
+<section id="challenges">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">07 · Challenges &amp; Mitigation</span>
+      <h2>What we overcame — and how</h2>
+      <p class="lead">
+        Transparency about operational challenges is part of our commitment to the donor.
+        Each challenge below is paired with the mitigation that was applied, so that future
+        programmes can avoid the same pitfalls.
+      </p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <h4>01 · Limited administrative recognition of the programme</h4>
+          <p>Some administrative stakeholders initially did not take the programme seriously because coordinators and field teams consisted mainly of junior doctors.</p>
+          <span class="solution">A television interview was organised with a consultant physician and the local state TV channel, demonstrating the seriousness and credibility of the programme.</span>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <h4>02 · Limited institutional cooperation and funding expectations</h4>
+          <p>Some entities attempted to obtain institutional or personal benefit from programme funding, complicating cooperation.</p>
+          <span class="solution">The team bypassed these obstacles by collaborating with alternative partners — although this caused delays in the programme's start date.</span>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <h4>03 · Professional disagreements among centres and specialists</h4>
+          <p>Internal disagreements between some medical centres and specialists resulted in delayed responses and limited cooperation, affecting early implementation.</p>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <h4>04 · Volunteers from outside SCSD</h4>
+          <p>Some volunteers unfamiliar with the consortium's structure and internal regulations caused initial tension in the working environment.</p>
+          <span class="solution">Roles were clarified and internal orientation was delivered; the working environment stabilised shortly afterwards.</span>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <h4>05 · Ineffective communication with specialists</h4>
+          <p>Specialists were overwhelmed with excessive operational details at the beginning, causing dissatisfaction.</p>
+          <span class="solution">The communication focal person was changed, which significantly improved coordination and communications.</span>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <h4>06 · Coordination challenges among programme coordinators</h4>
+          <p>Lack of clear role distribution at the start led to internal tension among coordinators, though this did not significantly affect implementation.</p>
+          <span class="solution">Roles were clarified after the project to ensure a healthier working environment for future initiatives.</span>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <h4>07 · Insufficient medical logistics coordination</h4>
+          <p>Limited coordination with specialists resulted in shortages of essential surgical equipment and necessary intraoperative and postoperative medications.</p>
+          <span class="solution">Additional procurement was arranged, which led to expenses beyond the planned project budget.</span>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <h4>08 · Budget overruns in logistical activities</h4>
+          <p>Several logistical costs — particularly the closing ceremony — were significantly higher than initially estimated.</p>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <h4>09 · High expectations regarding project funding</h4>
+          <p>Some individuals and institutions assumed the project had substantial funding, increasing expectations for incentives and expenditure.</p>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <h4>10 · Weak organisation of the training component</h4>
+          <p>The training component was not sufficiently structured, resulting in gender imbalance in training opportunities and unequal opportunities among male trainees as well.</p>
+          <span class="solution">Future programmes will implement structured and equitable training frameworks.</span>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <h4>11 · Financial coordination issues</h4>
+          <p>Some financial transactions bypassed the field finance officer, creating inconsistencies between field records and departmental financial reports.</p>
+          <span class="solution">Dedicated financial supervision with clear reporting lines is recommended for all future programmes.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     8. LESSONS LEARNED
+     ========================================================= -->
+<section id="lessons">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">08 · Lessons Learned</span>
+      <h2>What this campaign taught us</h2>
+    </div>
+
+    <div class="grid-3 stagger">
+      <div class="pillar reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5"/></svg></div>
+        <h3>Credibility must come early</h3>
+        <p>Initial scepticism from authorities highlighted the importance of demonstrating programme credibility early, using media or specialist endorsements to build trust.</p>
+      </div>
+      <div class="pillar reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M8 12h8M8 8h8M8 16h5"/><rect x="4" y="4" width="16" height="16" rx="3"/></svg></div>
+        <h3>Clear roles and communication</h3>
+        <p>Misunderstandings between coordinators, specialists and volunteers emphasised the need for well-defined responsibilities and clear communication channels from the outset.</p>
+      </div>
+      <div class="pillar reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg></div>
+        <h3>Gender equity in training</h3>
+        <p>Unequal opportunities for female trainees underscored the need for structured, monitored training plans that ensure equitable access for all participants.</p>
+      </div>
+      <div class="pillar reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 7h16v10H4z"/><path d="M4 11h16"/></svg></div>
+        <h3>Logistics preparation reduces interruption</h3>
+        <p>Shortages of equipment, medications and training materials caused delays and budget overruns — detailed pre-programme logistical assessment is essential.</p>
+      </div>
+      <div class="pillar reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a7 7 0 1 1 14 0c0 5.5-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg></div>
+        <h3>Community engagement multiplies impact</h3>
+        <p>Combining field outreach with media presence significantly enhanced programme visibility and public education, reaching thousands.</p>
+      </div>
+      <div class="pillar reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 3 4-6"/></svg></div>
+        <h3>Data is part of the intervention</h3>
+        <p>Structured forms, unique patient IDs and follow-up completion are as important as the surgery itself — they turn a campaign into evidence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     9. RECOMMENDATIONS
+     ========================================================= -->
+<section id="recommendations">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">09 · Recommendations</span>
+      <h2>For the next phase and future programmes</h2>
+    </div>
+
+    <div class="grid-2 stagger">
+      <div class="card reveal"><h3>1 · Structured planning and scheduling</h3><p>Include clear timelines and contingency plans for all activities — from surgical procedures to media campaigns — to prevent delays.</p></div>
+      <div class="card reveal"><h3>2 · Enhanced stakeholder collaboration</h3><p>Formal agreements or memoranda of understanding (MOUs) with local authorities, hospitals and partners can ensure smoother coordination and commitment.</p></div>
+      <div class="card reveal"><h3>3 · Gender-balanced, competency-based training</h3><p>Training plans should be gender-inclusive, competency-oriented and monitored to ensure equitable participation and maximum skill transfer.</p></div>
+      <div class="card reveal"><h3>4 · Strengthened financial oversight</h3><p>Assign dedicated financial supervision with clear reporting lines to prevent inconsistencies and budget overruns.</p></div>
+      <div class="card reveal"><h3>5 · Robust logistics and pre-deployment assessment</h3><p>Conduct comprehensive pre-programme audits of surgical equipment, medications and field materials to avoid shortages and unplanned expenditure.</p></div>
+      <div class="card reveal"><h3>6 · Expand monitoring, evaluation and research</h3><p>Integrate clinical audits, patient follow-up studies and quality-improvement research to provide data for evidence-based decisions and continuous improvement.</p></div>
+      <div class="card reveal"><h3>7 · Scale-up strategy</h3><p>After successful implementation in Dongola, consider phased expansion to other cities in the Northern State and eventually other states, replicating best practices efficiently.</p></div>
+      <div class="card reveal"><h3>8 · Media and awareness integration</h3><p>Continue combining on-ground awareness campaigns with digital and broadcast media, as this approach significantly enhances public engagement and understanding.</p></div>
+    </div>
+
+    <div class="callout reveal" style="margin-top:28px;">
+      <h4>Data governance actions — immediate priorities</h4>
+      <ul>
+        <li>Create a master cohort list with a unique study ID and link all forms by ID, not name.</li>
+        <li>Add validation rules: creation date ≤ first cannulation date; auto-calculate time to first use.</li>
+        <li>Standardise hospital names, age groups and free-text fields; use "not documented" codes instead of blanks.</li>
+        <li>Complete outstanding follow-up records and reconcile discrepancies between QI and follow-up forms.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     10. CONCLUSION
+     ========================================================= -->
+<section id="conclusion">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">10 · Conclusion</span>
+      <h2>A replicable model for vascular access in Sudan</h2>
+    </div>
+
+    <div class="conclusion-card reveal">
+      <p style="font-size:1.05rem;">
+        Despite several logistical and organisational challenges, the AV Fistula Programme
+        achieved significant success in providing critical surgical services for dialysis
+        patients, performing <strong>62 AV fistula surgeries with a 95.2% success rate</strong>,
+        and reaching thousands of individuals through awareness campaigns and media outreach.
+      </p>
+      <p style="font-size:1.05rem;margin-bottom:0;">
+        The programme represents an important model for improving vascular access services in
+        Sudan, with strong potential for replication and expansion to other cities and states.
+        With structured follow-up now underway, the next phase will convert this surgical
+        achievement into durable, evidence-based patient outcomes.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     FOOTER
+     ========================================================= -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>SAFE Program</h3>
+        <p>Sudanese Consortium for Surgical Development (SCSD)<br>Northern State — Dongola</p>
+        <p>In partnership with Abdullah Bin Aljumaih Diabetic Hospital and the Dongola Dialysis Center.</p>
+      </div>
+      <div>
+        <h3>Report contents</h3>
+        <p>Program overview · Medical report · Quality improvement and research ·
+           Community awareness · Media · Challenges and mitigation · Lessons learned ·
+           Recommendations</p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>SCSD Programme Office<br>
+           Email: <a href="mailto:Apd.dep.scsdglobal@gmail.com" style="color:#a8d8e8;">Apd.dep.scsdglobal@gmail.com</a><br>
+           Website: <a href="http://scsdglobal.org/" target="_blank" rel="noopener" style="color:#a8d8e8;">http://scsdglobal.org/</a></p>
+      </div>
+    </div>
+
+    <div class="footer-logos">
+      <div class="logo-slot" id="logo-scsd-footer">
+        <img src="https://drive.google.com/thumbnail?id=1sfXpzByxp195pO6qsQ7MNmNHtQ2-p49m&sz=w300"
+             alt="SCSD Logo" referrerpolicy="no-referrer" />
+      </div>
+      <div class="logo-slot" id="logo-donor-footer">
+        <img src="https://drive.google.com/thumbnail?id=1pudR7UsmCaLqNutMHSAn9D_V1PRAR7D1&sz=w300"
+             alt="Donor Logo" referrerpolicy="no-referrer" />
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Sudanese Consortium for Surgical Development. All rights reserved.</span>
+      <span>Final Report · Northern State · AV Fistula Programme</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button id="toTop" aria-label="Back to top">↑</button>
+
+<script>
+/* ============================================================
+   SCROLL PROGRESS
+   ============================================================ */
+const progressBar = document.getElementById('scroll-progress');
+function updateProgress(){
+  const h = document.documentElement;
+  const max = h.scrollHeight - h.clientHeight;
+  const pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+  progressBar.style.width = pct + '%';
+}
+window.addEventListener('scroll', updateProgress, {passive:true});
+updateProgress();
+
+/* ============================================================
+   REVEAL ON SCROLL
+   ============================================================ */
+const revealIO = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      revealIO.unobserve(e.target);
+    }
+  });
+}, {threshold: 0.12, rootMargin: '0px 0px -40px 0px'});
+
+document.querySelectorAll('.reveal').forEach((el) => revealIO.observe(el));
+
+/* ============================================================
+   ANIMATED COUNTERS
+   ============================================================ */
+function formatNumber(val, decimals){
+  if (decimals > 0) return val.toFixed(decimals);
+  return Math.round(val).toLocaleString('en-US');
+}
+
+function animateCounter(el){
+  const target = parseFloat(el.dataset.count);
+  const decimals = parseInt(el.dataset.decimals || '0', 10);
+  const duration = 1600;
+  const start = performance.now();
+
+  function frame(now){
+    const p = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    const val = target * eased;
+    el.textContent = formatNumber(val, decimals);
+    if (p < 1) {
+      requestAnimationFrame(frame);
+    } else {
+      el.textContent = formatNumber(target, decimals);
+    }
+  }
+  requestAnimationFrame(frame);
+}
+
+const counterIO = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (e.isIntersecting) {
+      animateCounter(e.target);
+      counterIO.unobserve(e.target);
+    }
+  });
+}, {threshold: 0.5});
+
+document.querySelectorAll('[data-count]').forEach((el) => counterIO.observe(el));
+
+/* ============================================================
+   CHART ANIMATIONS
+   ============================================================ */
+const chartEls = document.querySelectorAll('.chart-card, .ring');
+chartEls.forEach((el) => el.classList.add('pre'));
+
+const chartIO = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (e.isIntersecting) {
+      requestAnimationFrame(() => {
+        e.target.classList.remove('pre');
+      });
+      chartIO.unobserve(e.target);
+    }
+  });
+}, {threshold: 0.25, rootMargin: '0px 0px -30px 0px'});
+
+chartEls.forEach((el) => chartIO.observe(el));
+
+/* ============================================================
+   ACTIVE NAV LINK
+   ============================================================ */
+const navLinks = Array.from(document.querySelectorAll('#mainNav a'));
+const sections = navLinks
+  .map((a) => document.querySelector(a.getAttribute('href')))
+  .filter(Boolean);
+
+const navIO = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (e.isIntersecting) {
+      const id = '#' + e.target.id;
+      navLinks.forEach((a) => {
+        a.classList.toggle('active', a.getAttribute('href') === id);
+      });
+    }
+  });
+}, {rootMargin: '-45% 0px -50% 0px', threshold: 0});
+
+sections.forEach((s) => navIO.observe(s));
+
+/* ============================================================
+   BACK TO TOP
+   ============================================================ */
+const toTop = document.getElementById('toTop');
+window.addEventListener('scroll', () => {
+  toTop.classList.toggle('show', window.scrollY > 600);
+}, {passive:true});
+toTop.addEventListener('click', () => {
+  window.scrollTo({top: 0, behavior: 'smooth'});
+});
+
+/* ============================================================
+   GALLERY SLIDER
+   ============================================================ */
+const gallerySlider = document.getElementById('gallerySlider');
+const galleryPrev = document.getElementById('galleryPrev');
+const galleryNext = document.getElementById('galleryNext');
+
+function galleryStep(){
+  const first = gallerySlider.querySelector('.gallery-item');
+  if (!first) return 320;
+  const styles = getComputedStyle(gallerySlider);
+  const gap = parseFloat(styles.columnGap || styles.gap || 16);
+  return first.getBoundingClientRect().width + gap;
+}
+
+galleryPrev?.addEventListener('click', () => {
+  gallerySlider.scrollBy({left: -galleryStep(), behavior: 'smooth'});
+});
+
+galleryNext?.addEventListener('click', () => {
+  gallerySlider.scrollBy({left: galleryStep(), behavior: 'smooth'});
+});
+
+/* ============================================================
+   RESPECT REDUCED MOTION
+   ============================================================ */
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (prefersReduced) {
+  document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
+  document.querySelectorAll('.chart-card, .ring').forEach((el) => el.classList.remove('pre'));
+  document.querySelectorAll('[data-count]').forEach((el) => {
+    const decimals = parseInt(el.dataset.decimals || '0', 10);
+    el.textContent = formatNumber(parseFloat(el.dataset.count), decimals);
+  });
+}
+</script>
+
+</body>
+</html>
